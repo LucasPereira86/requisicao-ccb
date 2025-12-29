@@ -44,7 +44,7 @@ const selectProductsList = document.getElementById('selectProductsList');
 // ===== Users Database =====
 const defaultUsers = [
     { username: 'admin', password: 'ccb123', name: 'Administrador' },
-    { username: 'lucas', password: '123456', name: 'Lucas' },
+    { username: 'lucas', password: '402318523', name: 'Lucas' },
     { username: 'diego', password: '123456', name: 'Diego' }
 ];
 
