@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisição CCB - Novo Tempo II</title>
+    <meta name="description"
+        content="Sistema de Requisição de Materiais - Congregação Cristã no Brasil - Novo Tempo II">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo-login">
+                    <div class="logo-icon">
+                        <span>CCB</span>
+                    </div>
+                </div>
+                <h1>Congregação Cristã no Brasil</h1>
+                <p>Sistema de Requisições - Novo Tempo II</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Digite seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite sua senha" required>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+                <p class="login-hint">Primeiro acesso: admin / ccb123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sistema Principal -->
+    <div id="mainSystem" class="main-system hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <div class="logo-icon-small">
+                            <span>CCB</span>
+                        </div>
+                        <div class="logo-text">
+                            <h1>Congregação Cristã no Brasil</h1>
+                            <span>Sistema de Requisições</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <span class="user-info">Olá, <strong id="currentUser">Usuário</strong></span>
+                    <button id="btnLogout" class="btn-logout">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Formulário de Requisição -->
+            <div class="requisition-form" id="requisitionForm">
+                <!-- Cabeçalho do Formulário -->
+                <div class="form-header">
+                    <div class="form-logo">
+                        <img src="logoo-ccb.png" alt="Congregação Cristã no Brasil" class="ccb-logo-img">
+                    </div>
+                    <div class="form-info">
+                        <div class="admin-info">
+                            <h2>ADMINISTRAÇÃO ITUIUTABA-MG</h2>
+                            <p>CNPJ: 21.329.636/0001-50</p>
+                            <p class="req-title">SOLICITAÇÃO DE REQUISIÇÃO N. <span id="reqNumber">001</span> <span
+                                    id="reqDateTime"></span></p>
+                            <p class="church-info">11-2859 - ITUIUTABA - NOVO TEMPO II</p>
+                            <p class="address">Rua Maria Nery de Carvalho nº673 - Novo Tempo II - Ituiutaba</p>
+                        </div>
+                    </div>
+                    <div class="form-controls">
+                        <p class="controls-title">PREENCHER OS CAMPOS ABAIXO:</p>
+                        <div class="control-fields">
+                            <div class="control-field">
+                                <label>Nº REQ.</label>
+                                <input type="text" id="inputReqNumber" placeholder="000">
+                            </div>
+                            <div class="control-field">
+                                <label>Dia a ser utilizado</label>
+                                <input type="number" id="inputDiaUso" min="1" max="31" placeholder="DD">
+                            </div>
+                            <div class="control-field">
+                                <label>Preenchido por:</label>
+                                <input type="text" id="inputPreenchido" placeholder="Nome">
+                            </div>
+                            <div class="control-field">
+                                <label>Solicitante por:</label>
+                                <input type="text" id="inputSolicitante" placeholder="Nome">
+                            </div>
+                        </div>
+                        <button type="button" id="btnLimpar" class="btn-limpar">LIMPAR REQUISIÇÃO</button>
+                    </div>
+                </div>
+
+                <!-- Tabela de Itens -->
+                <div class="items-section">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th class="col-ni">N.I</th>
+                                <th class="col-codigo">Código</th>
+                                <th class="col-descricao">Descrição</th>
+                                <th class="col-complemento">Complemento Descrição</th>
+                                <th class="col-qtd">Qtd</th>
+                                <th class="col-unid">Unid</th>
+                                <th class="col-actions">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTableBody">
+                            <!-- Items will be added here dynamically -->
+                        </tbody>
+                    </table>
+                    <button type="button" id="btnAddItem" class="btn-add-item">+ Adicionar Item</button>
+                </div>
+
+                <!-- Rodapé do Formulário -->
+                <div class="form-footer">
+                    <div class="delivery-info">
+                        <p>Mercadoria a ser entregue na Rua Maria Nery de Carvalho nº673 - Novo Tempo II - Ituiutaba,
+                            conforme Ajuste SINIEF/CONFAZ nº 01/14 e art. 19, § 28</p>
+                    </div>
+                    <div class="usage-date">
+                        <p>Providenciar a aquisição/compra do material a ser utilizado dia <span
+                                id="usageDate">__/__/__</span> <span id="usageDay">________</span></p>
+                    </div>
+                    <div class="signatures">
+                        <div class="signature">
+                            <div class="signature-line"></div>
+                            <p>Preenchido por: <span id="sigPreenchido">_____________</span></p>
+                        </div>
+                        <div class="signature">
+                            <div class="signature-line"></div>
+                            <p>Solicitante: <span id="sigSolicitante">_____________</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="action-buttons">
+                <button type="button" id="btnProdutos" class="btn-action btn-products">
+                    <span class="icon">📦</span>
+                    Catálogo de Produtos
+                </button>
+                <button type="button" id="btnSalvar" class="btn-action btn-save">
+                    <span class="icon">💾</span>
+                    Salvar Requisição
+                </button>
+                <button type="button" id="btnImprimir" class="btn-action btn-print">
+                    <span class="icon">🖨️</span>
+                    Imprimir PDF
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Produtos -->
+    <div id="productsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Catálogo de Produtos</h2>
+                <button type="button" class="btn-close" id="btnCloseModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <input type="text" id="searchProduct" placeholder="Buscar por código ou descrição...">
+                </div>
+                <div class="products-list" id="productsList">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Seleção de Item -->
+    <div id="selectItemModal" class="modal hidden">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Selecionar Produto</h2>
+                <button type="button" class="btn-close" id="btnCloseSelectModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <input type="text" id="searchSelectProduct" placeholder="Buscar por código ou descrição...">
+                </div>
+                <div class="products-list" id="selectProductsList">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="logo.js"></script>
+    <script src="produtos.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
